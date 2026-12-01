@@ -27,7 +27,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   const anyFree = editions.some((e) => e.tier === "free");
 
   return <div className="bookp">
-    <title>{`${book.title_en} (${book.title_si}) | Puskola`}</title>
+    <title>{`${book.title_en} (${book.title_si}) | ePusthaka`}</title>
     <div><Cover book={book} color={cat?.color} /></div>
     <div>
       <div className="row" style={{ gap: 8 }}>

@@ -1,4 +1,4 @@
-/** Puskola mark: a palm-leaf manuscript leaf with its two string holes and written lines. */
+/** ePusthaka mark: a palm-leaf manuscript leaf with its two string holes and written lines. */
 export function BrandMark({ className = "mark" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 40 40" aria-hidden="true" focusable="false">

@@ -54,7 +54,7 @@ export default async function Page() {
           <h3>{b.title_si}</h3>
           <div className="muted">{chapters} chapters · {isFree(b) ? "Free" : "Subscription"}</div>
         </Link>))}</div>
-        : <div className="empty"><Headphones size={28} strokeWidth={1.75} aria-hidden /><b>No narrated books yet</b><span>Narration is being recorded. Meanwhile, every book can be read on Puskola.</span><Link className="btn" href="/browse">Browse books</Link></div>}
+        : <div className="empty"><Headphones size={28} strokeWidth={1.75} aria-hidden /><b>No narrated books yet</b><span>Narration is being recorded. Meanwhile, every book can be read on ePusthaka.</span><Link className="btn" href="/browse">Browse books</Link></div>}
     </section>
 
     {items.length > 0 && <section className="sec">

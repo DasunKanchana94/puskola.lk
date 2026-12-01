@@ -5,7 +5,7 @@ import { NavProgress } from "@/components/NavProgress";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Puskola: Sinhala novels, books and audiobooks online", template: "%s | Puskola" },
+  title: { default: "ePusthaka: Sinhala novels, books and audiobooks online", template: "%s | ePusthaka" },
   description: "Read Sinhala books online. Classic Sinhala literature restored with clear text, in classical and modern Sinhala. සිංහල පොත්, නවකතා සහ ශ්‍රව්‍ය පොත්.",
 };
 export const viewport: Viewport = {

@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <a className="skip" href="#main">Skip to content</a>
       <header className="hdr">
         <div className="wrap top">
-          <Link className="logo" href="/" aria-label="Puskola home"><BrandMark /><span className="word"><b>Puskola</b><small>පුස්කොළ</small></span></Link>
+          <Link className="logo" href="/" aria-label="ePusthaka home"><BrandMark /><span className="word"><b>ePusthaka</b><small>ඊ-පුස්තක</small></span></Link>
           <form className="search" action="/browse" role="search"><Search size={18} strokeWidth={1.75} aria-hidden />
             <input className="inp" type="search" name="q" id="q" placeholder="Search books and authors" aria-label="Search books and authors" autoComplete="off" /></form>
           <span className="sp" />
@@ -44,7 +44,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <div className="wrap">
           <div className="cols">
             <div>
-              <Link className="logo" href="/" aria-label="Puskola home"><BrandMark /><span className="word"><b>Puskola</b><small>පුස්කොළ</small></span></Link>
+              <Link className="logo" href="/" aria-label="ePusthaka home"><BrandMark /><span className="word"><b>ePusthaka</b><small>ඊ-පුස්තක</small></span></Link>
               <p style={{ marginTop: 10, maxWidth: "36ch" }}>Sinhala books, restored and readable. Classics, Buddhist writings, novels and audiobooks, in a reader made for long sessions.</p>
             </div>
             <div><h4>Read</h4><ul><li><Link href="/browse">Browse all books</Link></li><li><Link href="/categories">Categories</Link></li><li><Link href="/authors">Authors</Link></li><li><Link href="/library">My library</Link></li></ul></div>

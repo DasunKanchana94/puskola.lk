@@ -12,7 +12,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
   const colors = Object.fromEntries(cats.map((c) => [c.id, c.color]));
   const photo = fileUrl("authors", author.photo_path);
   return <>
-    <title>{`${author.name} | Puskola`}</title>
+    <title>{`${author.name} | ePusthaka`}</title>
     <div className="row" style={{ alignItems: "flex-start", gap: 20 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {photo ? <img className="avatar big" src={photo} alt="" /> : <span className="avatar big">{initials(author.name)}</span>}

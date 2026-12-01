@@ -36,7 +36,7 @@ export default async function ReadPage({ params, searchParams }: { params: Promi
 
   if (!chapter || !(paragraphs ?? []).length) {
     return <main style={{ maxWidth: 520, margin: "80px auto", padding: "0 20px" }}>
-      <title>{`${book.title_en} | Puskola`}</title>
+      <title>{`${book.title_en} | ePusthaka`}</title>
       <h1>{book.title_si}</h1>
       <p style={{ margin: "14px 0" }}>{locked ? `The ${edition.label} edition is for subscribers.` : "The text of this edition has not been added yet."}</p>
       <div className="row">{locked && <Link className="btn pri" href="/plans">See plans</Link>}{locked && editions.some((e) => e.tier === "free") && <Link className="btn" href={`/read/${book.slug}?ed=${editions.find((e) => e.tier === "free")!.kind}`}>Read the free edition</Link>}<Link className="btn" href={`/books/${book.slug}`}>Back to the book</Link></div>
@@ -56,7 +56,7 @@ export default async function ReadPage({ params, searchParams }: { params: Promi
   const places = Object.fromEntries(every.map((c) => [c.id, { n: c.n, ed: kindOf[c.edition_id] }]));
 
   return <>
-    <title>{`${chapter.title} | ${book.title_en} | Puskola`}</title>
+    <title>{`${chapter.title} | ${book.title_en} | ePusthaka`}</title>
     <Reader book={{ id: book.id, slug: book.slug, title: book.title_si, titleEn: book.title_en }}
       editions={editions.map((e) => ({ kind: e.kind, label: e.label, locked: e.tier === "sub" && !entitled }))} edition={edition.kind}
       chapters={list.map((c) => ({ id: c.id, n: c.n, title: c.title }))} chapter={chapter} paragraphs={paragraphs ?? []}

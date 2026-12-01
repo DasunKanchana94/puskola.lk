@@ -1,7 +1,7 @@
-# Puskola design system
+# ePusthaka design system
 
-Puskola (පුස්කොළ) is named after the palm-leaf manuscripts Sinhala books were first written on.
-The look borrows from them: warm leaf-coloured pages, ink-dark text, Kandyan lacquer red and
+ePusthaka (ඊ-පුස්තක, "e-book") is a home for Sinhala books online. Its mark is a palm-leaf manuscript
+(පුස්කොළ පොත), the form Sinhala books were first written in, and the look borrows from it: warm leaf-coloured pages, ink-dark text, Kandyan lacquer red and
 temple gold. Content first, calm, made for long reading sessions in Sinhala.
 
 ## Colour tokens

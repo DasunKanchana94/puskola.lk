@@ -26,7 +26,7 @@ export default async function ListenPage({ params, searchParams }: { params: Pro
   if (!edition) return <Empty title={book.title_si} back={back} text="This book has no narration yet." />;
 
   const entitled = edition.tier === "free" || !!viewer?.hasPlan || viewer?.role === "admin";
-  if (!entitled) return <Empty title={book.title_si} back={back} locked text="Narration of this book comes with a Puskola plan." />;
+  if (!entitled) return <Empty title={book.title_si} back={back} locked text="Narration of this book comes with a ePusthaka plan." />;
 
   const chapters: ListenChapter[] = all.filter((c) => c.edition_id === edition.id).map((c) => ({
     id: c.id, n: c.n, title: c.title, path: c.track?.file_path ?? null, duration: c.track?.duration_sec ?? 0, timings: c.track?.timings ?? null,
@@ -43,7 +43,7 @@ export default async function ListenPage({ params, searchParams }: { params: Pro
   const start = asked ?? saved ?? chapters.find((c) => c.path)!;
 
   return <>
-    <title>{`Listen: ${book.title_en} | Puskola`}</title>
+    <title>{`Listen: ${book.title_en} | ePusthaka`}</title>
     <Listener
       book={{ id: book.id, slug: book.slug, title: book.title_si, titleEn: book.title_en, author: book.authors?.name ?? "", cover: fileUrl("covers", book.cover_path) }}
       edition={edition.kind} chapters={chapters} sections={sections} signedIn={!!viewer}

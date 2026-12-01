@@ -1,4 +1,4 @@
-/* Puskola design system: palm-leaf parchment, ink, Kandyan lacquer red, temple gold. See design-system/MASTER.md. */
+/* ePusthaka design system: palm-leaf parchment, ink, Kandyan lacquer red, temple gold. See design-system/MASTER.md. */
 :root{
   --bg:#fbf7ef; --surface:#fffdf8; --soft:#f4eada; --line:#e7dcc8; --ink:#221b14; --muted:#6b5f52;
   --accent:#8e2a1c; --accent-hover:#74200f; --accent-ink:#fff8f0; --gold:#7a5200; --gold-deco:#c8901e; --leaf:#2f6150;
@@ -313,7 +313,7 @@ button[data-busy]{cursor:progress}
 .rimg figcaption{font-size:.82em;color:var(--rmut);margin-top:.5em;line-height:1.5}
 #reader[data-rt="dark"] .rimg img{filter:brightness(.88)}
 
-/* ===== Puskola brand layer: sections, hero, shelves, cards, footer, book page ===== */
+/* ===== ePusthaka brand layer: sections, hero, shelves, cards, footer, book page ===== */
 main{padding:28px 0 72px}
 .sec{margin-bottom:44px}
 .sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px}
