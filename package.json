@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
+    "@next/third-parties": "^16.4.6",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "fflate": "^0.8.3",
     "lucide-react": "^1.81.0",
     "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
