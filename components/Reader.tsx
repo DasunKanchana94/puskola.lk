@@ -23,7 +23,7 @@ type Props = {
 };
 type View = "spread" | "page" | "scroll";
 type Geo = { pw: number; ph: number; g: number; cols: number };
-type Prefs = { theme: "light" | "sepia" | "dark"; size: number; font: "serif" | "sans"; lh: number; width: number; rate: number; vol: number; view: View; toc: boolean };
+type Prefs = { theme: "light" | "sepia" | "dark"; size: number; font: "serif" | "sans"; lh: number; width: number; rate: number; vol: number; view: View; toc: boolean; sized?: boolean };
 type Sound = "off" | "rain" | "stream" | "drone";
 type Sel = { p: number; s: number; e: number; text: string };
 type Pop = { x: number; y: number; below: boolean } & ({ kind: "sel"; sel: Sel; noting: boolean } | { kind: "mark"; mark: Highlight });
@@ -169,7 +169,15 @@ export function Reader({ book, editions, edition, chapters, chapter, paragraphs,
 
   // Saved preferences live in the browser, so they can only be read after the first render.
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { try { const s = localStorage.getItem(KEY); if (s) setPrefs((p) => ({ ...p, ...JSON.parse(s) })); } catch {} }, []);
+  useEffect(() => {
+    let saved: Partial<Prefs> = {};
+    try { const s = localStorage.getItem(KEY); if (s) saved = JSON.parse(s); } catch {}
+    // On a phone, start with text that fits the screen, unless the reader chose a size themselves.
+    const phone = window.matchMedia("(max-width: 640px)").matches;
+    const fit: Partial<Prefs> = phone && !saved.sized ? { size: 16 } : {};
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPrefs((p) => ({ ...p, ...saved, ...fit }));
+  }, []);
   useEffect(() => () => { music.current?.stop(); try { window.speechSynthesis?.cancel(); } catch {} }, []);
 
   // A new chapter: go to the saved place, stop any reading aloud, and record progress.
@@ -429,7 +437,7 @@ export function Reader({ book, editions, edition, chapters, chapter, paragraphs,
 
       {menu === "look" && <div className="menu on" style={{ top: 52, right: 12 }}>
         <label>Layout<Seg<View> opts={[["spread", "Two pages"], ["page", "One page"], ["scroll", "Scroll"]]} cur={prefs.view} set={(v) => update({ view: v })} /></label>
-        <label>Text size<div className="seg"><button className="rb" aria-label="Smaller text" onClick={() => update({ size: Math.max(14, prefs.size - 2) })}>A−</button><button className="rb" aria-label="Larger text" onClick={() => update({ size: Math.min(30, prefs.size + 2) })}>A+</button></div></label>
+        <label>Text size<div className="seg"><button className="rb" aria-label="Smaller text" onClick={() => update({ size: Math.max(14, prefs.size - 2), sized: true })}>A−</button><button className="rb" aria-label="Larger text" onClick={() => update({ size: Math.min(30, prefs.size + 2), sized: true })}>A+</button></div></label>
         <label>Theme<Seg opts={[["light", "White"], ["sepia", "Sepia"], ["dark", "Dark"]]} cur={prefs.theme} set={(v) => update({ theme: v })} /></label>
         <label>Font<Seg opts={[["serif", "Serif"], ["sans", "Sans"]]} cur={prefs.font} set={(v) => update({ font: v })} /></label>
         <label>Line spacing<Seg opts={[[1.6, "Tight"], [1.9, "Normal"], [2.3, "Loose"]]} cur={prefs.lh} set={(v) => update({ lh: v })} /></label>
